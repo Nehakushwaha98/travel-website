@@ -1,0 +1,601 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dream Travel Agency | Professional Booking</title>
+    
+    <!-- Premium Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
+    
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <style>
+        :root {
+            --primary: #0284c7;        /* Ocean Blue */
+            --primary-dark: #0369a1;   /* Darker Blue for hover */
+            --accent: #f59e0b;         /* Gold/Orange */
+            --text-dark: #1e293b;      /* Slate 800 */
+            --text-light: #64748b;     /* Slate 500 */
+            --bg-light: #f8fafc;       /* Very light gray */
+            --white: #ffffff;
+            --shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1);
+            --radius: 8px;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        html { scroll-behavior: smooth; }
+        
+        body {
+            font-family: 'Inter', sans-serif;
+            color: var(--text-dark);
+            background-color: var(--white);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        h1, h2, h3, h4 { font-family: 'Playfair Display', serif; color: #0f172a; }
+        a { text-decoration: none; color: inherit; transition: 0.3s; }
+        ul { list-style: none; }
+        img { max-width: 100%; display: block; }
+        
+        .container { max-width: 1200px; margin: 0 auto; padding: 0 20px; }
+
+        /* --- BUTTON STYLES --- */
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            padding: 14px 32px;
+            border-radius: 50px;
+            font-weight: 600;
+            cursor: pointer;
+            border: none;
+            transition: all 0.2s ease;
+            font-size: 1rem;
+            gap: 8px;
+            letter-spacing: 0.5px;
+        }
+
+        .btn:active { transform: scale(0.96); }
+
+        .btn-primary {
+            background-color: var(--primary);
+            color: var(--white);
+            box-shadow: 0 4px 6px rgba(2, 132, 199, 0.3);
+        }
+
+        .btn-primary:hover {
+            background-color: var(--primary-dark);
+            transform: translateY(-2px);
+            box-shadow: 0 6px 10px rgba(2, 132, 199, 0.4);
+        }
+
+        .btn-accent {
+            background-color: var(--accent);
+            color: var(--white);
+            box-shadow: 0 4px 6px rgba(245, 158, 11, 0.3);
+        }
+
+        .btn-accent:hover { background-color: #d97706; transform: translateY(-2px); }
+
+        /* --- PRELOADER --- */
+        #preloader {
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background: var(--white);
+            z-index: 9999;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            transition: opacity 0.5s ease;
+        }
+        .loader {
+            width: 48px; height: 48px;
+            border: 5px solid var(--primary);
+            border-bottom-color: transparent;
+            border-radius: 50%;
+            animation: rotation 1s linear infinite;
+        }
+        @keyframes rotation { 0% { transform: rotate(0deg); } 100% { transform: rotate(360deg); } }
+
+        /* --- HEADER --- */
+        header {
+            background: rgba(255,255,255,0.95);
+            backdrop-filter: blur(10px);
+            position: fixed; width: 100%; top: 0; z-index: 1000;
+            box-shadow: 0 1px 3px rgba(0,0,0,0.05);
+        }
+
+        nav {
+            display: flex; justify-content: space-between; align-items: center;
+            height: 80px;
+        }
+
+        .logo { font-size: 1.6rem; font-weight: 700; color: var(--primary); display: flex; align-items: center; gap: 8px; }
+        .nav-links { display: flex; gap: 35px; }
+        .nav-links a { font-weight: 500; font-size: 0.95rem; color: var(--text-dark); }
+        .nav-links a:hover { color: var(--primary); }
+        
+        .hamburger { display: none; font-size: 1.5rem; cursor: pointer; color: var(--text-dark); }
+
+        /* --- HERO SECTION --- */
+        .hero {
+            height: 90vh;
+            background: linear-gradient(rgba(15, 23, 42, 0.4), rgba(15, 23, 42, 0.6)), url('https://picsum.photos/seed/travelhero3/1920/1080');
+            background-size: cover; background-position: center;
+            display: flex; align-items: center; justify-content: center;
+            text-align: center; color: var(--white); padding-top: 80px;
+            position: relative;
+        }
+
+        .hero-content { max-width: 800px; padding: 0 20px; animation: fadeInUp 1s ease-out; }
+        .hero h1 { font-size: 3.5rem; margin-bottom: 20px; color: var(--white); line-height: 1.1; text-shadow: 0 2px 10px rgba(0,0,0,0.3); }
+        .hero p { font-size: 1.2rem; margin-bottom: 40px; opacity: 0.9; }
+
+        /* --- SEARCH WIDGET --- */
+        .search-box {
+            background: var(--white);
+            padding: 8px;
+            border-radius: 50px;
+            display: flex;
+            gap: 10px;
+            box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.2);
+            max-width: 800px; margin: 0 auto;
+            align-items: center;
+            animation: fadeInUp 1s ease-out 0.3s backwards;
+        }
+        .search-input {
+            flex: 1; border: none; padding: 12px 20px; outline: none; font-size: 1rem; color: var(--text-dark);
+            background: transparent;
+        }
+        .search-divider { width: 1px; height: 30px; background: #cbd5e1; }
+        .search-btn {
+            background: var(--primary); color: var(--white);
+            width: 50px; height: 50px; border-radius: 50%;
+            border: none; cursor: pointer; font-size: 1.2rem;
+            transition: 0.3s; display: flex; align-items: center; justify-content: center;
+        }
+        .search-btn:hover { background: var(--primary-dark); transform: rotate(15deg); }
+        .search-btn.loading { pointer-events: none; opacity: 0.7; }
+        .search-btn.loading i { animation: spin 1s linear infinite; }
+        @keyframes spin { 100% { transform: rotate(360deg); } }
+
+        /* --- SECTIONS --- */
+        section { padding: 100px 0; }
+        .section-title { text-align: center; margin-bottom: 60px; }
+        .section-title span { color: var(--primary); text-transform: uppercase; letter-spacing: 2px; font-size: 0.85rem; font-weight: 600; display: block; margin-bottom: 10px; }
+        .section-title h2 { font-size: 2.5rem; }
+
+        /* --- SERVICES --- */
+        .services-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 30px; }
+        .service-card {
+            background: var(--white); padding: 40px 30px; border-radius: var(--radius);
+            transition: 0.3s; text-align: center; border: 1px solid #e2e8f0;
+            box-shadow: var(--shadow);
+        }
+        .service-card:hover { transform: translateY(-10px); border-color: var(--primary); }
+        .service-icon { font-size: 2.5rem; color: var(--primary); margin-bottom: 20px; }
+        .service-card h3 { font-size: 1.25rem; margin-bottom: 15px; font-family: 'Inter', sans-serif; font-weight: 600; }
+        .service-card p { color: var(--text-light); font-size: 0.95rem; }
+
+        /* --- DESTINATIONS --- */
+        .dest-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 30px; }
+        .dest-card {
+            position: relative; border-radius: 15px; overflow: hidden; height: 300px; cursor: pointer;
+            box-shadow: var(--shadow);
+        }
+        .dest-card img { width: 100%; height: 100%; object-fit: cover; transition: 0.6s; }
+        .dest-card:hover img { transform: scale(1.1); }
+        .dest-overlay {
+            position: absolute; bottom: 0; left: 0; width: 100%;
+            background: linear-gradient(transparent, rgba(0,0,0,0.9));
+            color: var(--white); padding: 30px;
+            transform: translateY(10px); opacity: 0; transition: 0.4s;
+        }
+        .dest-card:hover .dest-overlay { transform: translateY(0); opacity: 1; }
+        .dest-overlay h3 { font-family: 'Playfair Display', serif; color: var(--white); font-size: 1.5rem; margin-bottom: 5px; }
+        .dest-overlay p { font-family: 'Inter', sans-serif; font-size: 0.9rem; color: #cbd5e1; }
+
+        /* --- CONTACT --- */
+        .contact-section { background: var(--bg-light); }
+        .contact-container {
+            background: var(--white); border-radius: 20px;
+            box-shadow: var(--shadow); overflow: hidden; display: grid; grid-template-columns: 1fr 1.5fr;
+        }
+        .contact-info { background: var(--primary); color: var(--white); padding: 50px; display: flex; flex-direction: column; justify-content: center; }
+        .contact-form { padding: 50px; }
+        .form-group { margin-bottom: 20px; }
+        .form-group label { display: block; margin-bottom: 8px; font-weight: 500; font-size: 0.9rem; }
+        .form-control {
+            width: 100%; padding: 12px 15px; border: 1px solid #cbd5e1; border-radius: 8px;
+            font-family: inherit; font-size: 1rem; transition: 0.3s;
+        }
+        .form-control:focus { outline: none; border-color: var(--primary); box-shadow: 0 0 0 4px rgba(2,132,199,0.1); }
+        .success-message {
+            display: none; background: #dcfce7; color: #166534; padding: 15px;
+            border-radius: 8px; margin-top: 20px; border: 1px solid #86efac; text-align: center;
+            font-weight: 500;
+        }
+
+        /* --- FOOTER --- */
+        footer { background: #0f172a; color: #94a3b8; padding: 60px 0 20px; text-align: center; }
+        .footer-logo { color: var(--white); font-size: 1.5rem; margin-bottom: 20px; display: block; font-family: 'Playfair Display', serif; }
+        .footer-social { margin-top: 20px; display: flex; justify-content: center; gap: 20px; }
+        .footer-social a { color: var(--white); font-size: 1.2rem; transition: 0.3s; }
+        .footer-social a:hover { color: var(--primary); }
+
+        /* --- MODAL (BOOKING) --- */
+        .modal {
+            display: none; position: fixed; z-index: 2000; left: 0; top: 0;
+            width: 100%; height: 100%; overflow: auto;
+            background-color: rgba(0,0,0,0.6);
+            backdrop-filter: blur(5px);
+            opacity: 0; transition: opacity 0.3s ease;
+            align-items: center; justify-content: center;
+        }
+        .modal.show { display: flex; opacity: 1; }
+        
+        .modal-content {
+            background-color: #fefefe; padding: 0; border-radius: 20px;
+            width: 90%; max-width: 500px; position: relative;
+            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.25);
+            transform: scale(0.9); transition: transform 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            overflow: hidden;
+        }
+        .modal.show .modal-content { transform: scale(1); }
+        
+        .modal-header { background: var(--primary); padding: 20px 30px; color: white; display: flex; justify-content: space-between; align-items: center; }
+        .modal-header h3 { margin: 0; font-family: 'Inter', sans-serif; font-size: 1.2rem; }
+        
+        .close-btn { color: white; font-size: 24px; font-weight: bold; cursor: pointer; transition: 0.2s; }
+        .close-btn:hover { color: #e2e8f0; }
+
+        .modal-body { padding: 30px; }
+
+        /* --- ANIMATIONS --- */
+        @keyframes fadeInUp {
+            from { opacity: 0; transform: translateY(30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* --- RESPONSIVE --- */
+        @media (max-width: 768px) {
+            .nav-links {
+                position: fixed; right: -100%; top: 0; width: 70%; height: 100vh;
+                background: var(--white); flex-direction: column; padding-top: 80px;
+                box-shadow: -5px 0 15px rgba(0,0,0,0.1); transition: 0.4s;
+            }
+            .nav-links.active { right: 0; }
+            .hamburger { display: block; }
+            .contact-container { grid-template-columns: 1fr; }
+            .hero h1 { font-size: 2.5rem; }
+            .search-box { flex-direction: column; border-radius: 20px; padding: 20px; gap: 15px; }
+            .search-btn { width: 100%; margin-top: 5px; }
+            .search-divider { display: none; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Preloader -->
+    <div id="preloader">
+        <div class="loader"></div>
+    </div>
+
+    <!-- Header -->
+    <header>
+        <div class="container">
+            <nav>
+                <a href="#" class="logo"><i class="fa-solid fa-plane-up"></i> DreamTravel</a>
+                <ul class="nav-links">
+                    <li><a href="#home" class="nav-link">Home</a></li>
+                    <li><a href="#services" class="nav-link">Services</a></li>
+                    <li><a href="#destinations" class="nav-link">Destinations</a></li>
+                    <li><a href="#contact" class="nav-link">Contact</a></li>
+                </ul>
+                <div style="display: flex; gap: 10px; align-items: center;">
+                    <button class="btn btn-primary" id="navBookBtn">Book Now</button>
+                    <div class="hamburger" id="hamburger">
+                        <i class="fa-solid fa-bars"></i>
+                    </div>
+                </div>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero" id="home">
+        <div class="hero-content">
+            <h1>Explore The World With Us</h1>
+            <p>Find exclusive deals on luxury hotels, flights, and tour packages.</p>
+            
+            <!-- Functional Search Bar -->
+            <div class="search-box">
+                <i class="fa-solid fa-location-dot" style="color: #94a3b8; margin-left: 15px;"></i>
+                <input type="text" class="search-input" placeholder="Where do you want to go?">
+                <div class="search-divider"></div>
+                <i class="fa-solid fa-calendar" style="color: #94a3b8; margin-left: 15px;"></i>
+                <input type="date" class="search-input">
+                <button class="search-btn" id="searchBtn">
+                    <i class="fa-solid fa-magnifying-glass"></i>
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Services -->
+    <section id="services">
+        <div class="container">
+            <div class="section-title">
+                <span>What We Do</span>
+                <h2>Our Services</h2>
+            </div>
+            <div class="services-grid">
+                <div class="service-card">
+                    <div class="service-icon"><i class="fa-solid fa-plane-departure"></i></div>
+                    <h3>Flight Booking</h3>
+                    <p>Domestic and international flights at the best prices guaranteed.</p>
+                </div>
+                <div class="service-card">
+                    <div class="service-icon"><i class="fa-solid fa-hotel"></i></div>
+                    <h3>Hotel Reservations</h3>
+                    <p>From 5-star luxury resorts to cozy boutique hotels.</p>
+                </div>
+                <div class="service-card">
+                    <div class="service-icon"><i class="fa-solid fa-map-location-dot"></i></div>
+                    <h3>Tour Packages</h3>
+                    <p>Guided tours and curated itineraries for solo and group travelers.</p>
+                </div>
+                <div class="service-card">
+                    <div class="service-icon"><i class="fa-solid fa-passport"></i></div>
+                    <h3>Visa Assistance</h3>
+                    <p>Fast and reliable visa processing services for all countries.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Destinations -->
+    <section id="destinations" style="background-color: var(--bg-light);">
+        <div class="container">
+            <div class="section-title">
+                <span>Popular Places</span>
+                <h2>Top Destinations</h2>
+            </div>
+            <div class="dest-grid">
+                <div class="dest-card">
+                    <img src="https://picsum.photos/seed/bali/400/300" alt="Bali">
+                    <div class="dest-overlay">
+                        <h3>Bali, Indonesia</h3>
+                        <p>Starting from $599</p>
+                    </div>
+                </div>
+                <div class="dest-card">
+                    <img src="https://picsum.photos/seed/paris/400/300" alt="Paris">
+                    <div class="dest-overlay">
+                        <h3>Paris, France</h3>
+                        <p>Starting from $899</p>
+                    </div>
+                </div>
+                <div class="dest-card">
+                    <img src="https://picsum.photos/seed/tokyo/400/300" alt="Tokyo">
+                    <div class="dest-overlay">
+                        <h3>Tokyo, Japan</h3>
+                        <p>Starting from $1200</p>
+                    </div>
+                </div>
+            </div>
+            <div style="text-align: center; margin-top: 50px;">
+                <button class="btn btn-primary" id="viewAllBtn">View All Packages</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="contact-section">
+        <div class="container">
+            <div class="section-title">
+                <span>Get in Touch</span>
+                <h2>Contact Us</h2>
+            </div>
+            <div class="contact-container">
+                <div class="contact-info">
+                    <h2 style="color:white; margin-bottom:20px;">Let's Plan Your Trip</h2>
+                    <p style="margin-bottom: 30px; opacity: 0.9;">Our travel experts are available 24/7 to assist you.</p>
+                    
+                    <div style="margin-bottom: 20px;">
+                        <i class="fa-solid fa-phone" style="margin-right: 10px;"></i> +91 (620) 599-2404
+                    </div>
+                    <div style="margin-bottom: 20px;">
+                        <i class="fa-solid fa-envelope" style="margin-right: 10px;"></i> support@dreamtravel.com
+                    </div>
+                    <div>
+                        <i class="fa-solid fa-location-dot" style="margin-right: 10px;"></i> Iraniwadi Kandivali west
+                    </div>
+                </div>
+                <div class="contact-form">
+                    <form id="contactForm">
+                        <div class="form-group">
+                            <label>Full Name</label>
+                            <input type="text" class="form-control" placeholder="John Doe" required>
+                        </div>
+                        <div class="form-group">
+                            <label>Email Address</label>
+                            <input type="email" class="form-control" placeholder="john@example.com" required>
+                        </div>
+                        <div class="form-group">
+                            <label>Message</label>
+                            <textarea class="form-control" rows="4" placeholder="Tell us about your dream trip..." required></textarea>
+                        </div>
+                        <button type="submit" class="btn btn-primary" style="width: 100%;">Send Message</button>
+                    </form>
+                    <div class="success-message" id="successMsg">
+                        <i class="fa-solid fa-check-circle"></i> Message Sent! We'll be in touch shortly.
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <a href="#" class="footer-logo">DreamTravel</a>
+            <p>&copy; 2023 Dream Travel Agency. All Rights Reserved.</p>
+            <div class="footer-social">
+                <a href="#"><i class="fa-brands fa-facebook"></i></a>
+                <a href="#"><i class="fa-brands fa-instagram"></i></a>
+                <a href="#"><i class="fa-brands fa-twitter"></i></a>
+            </div>
+        </div>
+    </footer>
+
+    <!-- BOOKING MODAL (Pop-up) -->
+    <div id="bookingModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3><i class="fa-solid fa-suitcase"></i> Book Your Trip</h3>
+                <span class="close-btn" id="closeModal">&times;</span>
+            </div>
+            <div class="modal-body">
+                <form id="bookingForm">
+                    <div class="form-group">
+                        <label>Destination</label>
+                        <input type="text" class="form-control" placeholder="e.g. Paris, Bali" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Travel Date</label>
+                        <input type="date" class="form-control" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Travelers</label>
+                        <select class="form-control">
+                            <option>1 Person</option>
+                            <option>2 People</option>
+                            <option>3-5 People</option>
+                            <option>6+ People</option>
+                        </select>
+                    </div>
+                    <button type="submit" class="btn btn-accent" style="width: 100%;">Confirm Request</button>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- JavaScript Logic -->
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            
+            // 1. Preloader Logic
+            const preloader = document.getElementById('preloader');
+            window.addEventListener('load', () => {
+                setTimeout(() => {
+                    preloader.style.opacity = '0';
+                    setTimeout(() => {
+                        preloader.style.display = 'none';
+                    }, 500);
+                }, 800);
+            });
+
+            // 2. Mobile Menu
+            const hamburger = document.getElementById('hamburger');
+            const navLinks = document.querySelector('.nav-links');
+            
+            hamburger.addEventListener('click', () => {
+                navLinks.classList.toggle('active');
+                const icon = hamburger.querySelector('i');
+                if(navLinks.classList.contains('active')) {
+                    icon.classList.remove('fa-bars');
+                    icon.classList.add('fa-xmark');
+                } else {
+                    icon.classList.remove('fa-xmark');
+                    icon.classList.add('fa-bars');
+                }
+            });
+
+            // Close mobile menu on link click
+            document.querySelectorAll('.nav-link').forEach(link => {
+                link.addEventListener('click', () => {
+                    navLinks.classList.remove('active');
+                    hamburger.querySelector('i').classList.remove('fa-xmark');
+                    hamburger.querySelector('i').classList.add('fa-bars');
+                });
+            });
+
+            // 3. MODAL LOGIC (Pop-up)
+            const modal = document.getElementById('bookingModal');
+            const navBookBtn = document.getElementById('navBookBtn');
+            const viewAllBtn = document.getElementById('viewAllBtn');
+            const closeBtn = document.getElementById('closeModal');
+            const bookingForm = document.getElementById('bookingForm');
+
+            function openModal() {
+                modal.classList.add('show');
+                document.body.style.overflow = 'hidden'; // Stop background scrolling
+            }
+
+            function closeModal() {
+                modal.classList.remove('show');
+                document.body.style.overflow = 'auto';
+            }
+
+            navBookBtn.addEventListener('click', openModal);
+            viewAllBtn.addEventListener('click', openModal);
+            closeBtn.addEventListener('click', closeModal);
+            
+            // Close if clicking outside content
+            window.addEventListener('click', (e) => {
+                if (e.target == modal) closeModal();
+            });
+
+            // Handle Booking Submit
+            bookingForm.addEventListener('submit', (e) => {
+                e.preventDefault();
+                const btn = bookingForm.querySelector('button');
+                const originalText = btn.innerText;
+                
+                btn.innerText = "Processing...";
+                btn.disabled = true;
+
+                setTimeout(() => {
+                    alert("Booking Request Sent Successfully!");
+                    closeModal();
+                    bookingForm.reset();
+                    btn.innerText = originalText;
+                    btn.disabled = false;
+                }, 1500);
+            });
+
+            // 4. SEARCH BUTTON LOGIC
+            const searchBtn = document.getElementById('searchBtn');
+            searchBtn.addEventListener('click', () => {
+                searchBtn.classList.add('loading');
+                setTimeout(() => {
+                    searchBtn.classList.remove('loading');
+                    alert("Searching for available packages...");
+                }, 1500);
+            });
+
+            // 5. CONTACT FORM LOGIC
+            const contactForm = document.getElementById('contactForm');
+            const successMsg = document.getElementById('successMsg');
+
+            contactForm.addEventListener('submit', (e) => {
+                e.preventDefault();
+                contactForm.style.display = 'none';
+                successMsg.style.display = 'block';
+                
+                setTimeout(() => {
+                    contactForm.reset();
+                    contactForm.style.display = 'block';
+                    successMsg.style.display = 'none';
+                }, 4000);
+            });
+        });
+    </script>
+</body>
+</html>
